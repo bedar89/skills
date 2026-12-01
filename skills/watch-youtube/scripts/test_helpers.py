@@ -32,14 +32,18 @@ class VideoRoutes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 common.youtube_url(source)
 
-    def test_gemini_uses_video_input_and_only_the_youtube_capable_provider(self):
-        data = openrouter.payload(URL, 'What is shown?', openrouter.DEFAULT_MODEL, 1024)
-        self.assertEqual(data['provider'], {'only': ['google-ai-studio'], 'allow_fallbacks': False})
-        video = data['messages'][0]['content'][1]
-        self.assertEqual(video, {'type': 'video_url', 'video_url': {'url': URL, 'processing': 'agentic'}})
-        self.assertEqual(data['max_tokens'], 1024)
-        with self.assertRaisesRegex(ValueError, 'nonempty'):
-            openrouter.payload(URL, '  ', openrouter.DEFAULT_MODEL, 1024)
+    def test_retired_cloud_route_cannot_read_credentials_or_contact_a_provider(self):
+        import builtins
+        import urllib.request
+        with patch.object(builtins, 'open', side_effect=AssertionError('credential access')), \
+                patch.object(Path, 'read_text', side_effect=AssertionError('credential access')), \
+                patch.object(urllib.request, 'urlopen', side_effect=AssertionError('network access')):
+            with self.assertRaisesRegex(ValueError, 'disabled'):
+                openrouter.ask(URL, 'Question', auth_file='/private/auth.json')
+            with patch.object(sys, 'argv', ['openrouter.py', URL, '--question', 'Question']), \
+                    contextlib.redirect_stderr(io.StringIO()) as stderr:
+                self.assertEqual(openrouter.main(), 1)
+            self.assertIn('local.py', stderr.getvalue())
 
     def test_compact_transcript_keeps_cue_times_and_removes_rolling_markup(self):
         vtt = ('WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello <c>world</c>\n\n'
@@ -65,48 +69,6 @@ class VideoRoutes(unittest.TestCase):
                '00:00:03.000 --> 00:00:05.000\nno way.\n')
         self.assertEqual(local.compact_transcript(vtt),
                          '[00:00:01.000] I said no\n[00:00:03.000] no way.\n')
-
-    def test_existing_credentials_are_read_without_copy_and_environment_wins(self):
-        with tempfile.TemporaryDirectory() as directory:
-            auth = Path(directory) / 'auth.json'
-            original = json.dumps({'openrouter': {'type': 'api_key', 'key': 'fixture-only-file-key'}})
-            auth.write_text(original)
-            with patch.dict(os.environ, {}, clear=True):
-                self.assertEqual(openrouter.credential(str(auth)), 'fixture-only-file-key')
-            with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'fixture-only-environment-key'}):
-                self.assertEqual(openrouter.credential(str(auth)), 'fixture-only-environment-key')
-            self.assertEqual(auth.read_text(), original)
-            self.assertEqual([p.name for p in Path(directory).iterdir()], ['auth.json'])
-
-    def test_partial_cloud_answer_is_saved_with_usage_and_secret_redacted(self):
-        response = {'model': 'google/test', 'provider': 'Google AI Studio',
-                    'usage': {'cost': 0.012}, 'choices': [{'finish_reason': 'length',
-                    'message': {'content': 'Visible code, fixture-only-secret'}}]}
-        with tempfile.TemporaryDirectory() as directory, \
-                patch.object(openrouter, 'credential', return_value='fixture-only-secret'), \
-                patch.object(openrouter, 'urlopen', return_value=io.StringIO(json.dumps(response))), \
-                contextlib.redirect_stdout(io.StringIO()):
-            code = openrouter.ask(URL, 'Question', out_dir=directory)
-            evidence = json.loads(next(Path(directory).rglob('evidence.json')).read_text())
-            self.assertEqual(code, 2)
-            self.assertEqual(evidence['status'], 'partial')
-            self.assertEqual(evidence['cost_usd'], 0.012)
-            self.assertNotIn('fixture-only-secret', next(Path(directory).rglob('report.md')).read_text())
-
-    def test_empty_cloud_response_and_provider_error_are_not_success_or_retried(self):
-        with patch.object(openrouter, 'credential', return_value='fixture-only-secret'):
-            for content in ['', None]:
-                with patch.object(openrouter, 'urlopen', return_value=io.StringIO(json.dumps(
-                        {'choices': [{'finish_reason': 'stop', 'message': {'content': content}}]}))) as call:
-                    with self.assertRaisesRegex(ValueError, 'no usable answer'):
-                        openrouter.ask(URL, 'Question')
-                    self.assertEqual(call.call_count, 1)
-            error = HTTPError(openrouter.API, 429, 'private detail', {}, io.BytesIO(b'fixture-only-secret'))
-            with patch.object(openrouter, 'urlopen', side_effect=error) as call:
-                with self.assertRaisesRegex(ValueError, 'HTTP 429') as caught:
-                    openrouter.ask(URL, 'Question')
-                self.assertNotIn('fixture-only-secret', str(caught.exception))
-                self.assertEqual(call.call_count, 1)
 
     def test_native_caption_is_preferred_over_manual_translation(self):
         info = {'subtitles': {'nl': [{}]}, 'automatic_captions': {'en-orig': [{}], 'en': [{}]}}

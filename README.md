@@ -27,8 +27,10 @@ $better-layout Review this settings screen. Make the grouping and reading order 
 $council Review this proposal. Report the findings without changing any files.
 ```
 
-Council uses Codex, Anthropic, and Google reviewers by default. That requires
-the model access stated in its instructions. You can request Codex-only reviewers.
+Council uses independent Codex subscription reviewers by default. Arena and
+architect use two Codex candidates and one fresh judge. These are independent
+agents from one modelmaker. Paid Claude Opus through OpenRouter requires an
+explicit request. Gemini and automatic paid fallback are disabled.
 
 Choose a skill for the task at hand. Some skills call others: `teach` uses `how`
 and `why`, while `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.

@@ -65,47 +65,18 @@ correctie. De scripts proberen niet automatisch opnieuw. Hergebruik de lokale
 video voor extra beelden. Gebruik `--out-dir <parent>` alleen voor een gekozen
 bewijslocatie; elke run maakt daar een nieuwe eigen submap.
 
-## Gemini via OpenRouter
+## Uitgeschakelde cloudroute
 
-```bash
-python3 "<skill-dir>/scripts/openrouter.py" "https://www.youtube.com/watch?v=..." \
-  --question "Wat is het idee en wat zie je in de demonstratie? Geef tijdcodes."
-```
-
-Alleen publieke YouTube-links worden ondersteund; geen uploads van lokale of
-privébestanden. De vraag en link gaan naar `https://openrouter.ai/api/v1/chat/completions`
-en via de expliciet gekozen `google-ai-studio`-provider naar Google. De
-standaard is `google/gemini-3.7-flash`, met laag redeneerbudget en maximaal 4096
-antwoordtokens. `--model` kan een expliciet gekozen Gemini-model gebruiken.
-`--max-tokens` begrenst de aangevraagde uitvoer, geen totaalbedrag of alle
-interne redeneertokens. Lange video's kunnen meer kosten; schat die opdracht
-vooraf in. Het rapport toont de werkelijk door OpenRouter gemelde kosten in USD,
-of expliciet dat ze onbekend zijn. Eén proef voorspelt geen vaste videoprijs.
-
-Credentialvolgorde: `OPENROUTER_API_KEY`, anders `--auth-file`, anders
-`OPENROUTER_AUTH_FILE`, anders het bestaande T3-profiel
-`~/.config/t3-code/pi-openrouter/auth.json` (`openrouter.key`). De helper leest
-alleen de sleutel, kopieert hem niet en schrijft hem niet in rapporten.
-Ontbreekt toegang, gebruik de veilige secret-invoer van de harness. Vraag geen
-sleutels in gewone chat en zet ze nooit in argumenten of Git.
-
-De API-call heeft standaard 240 seconden timeout (`--timeout` is instelbaar).
-Bij een fout of timeout stopt de helper zonder fallback of herhaling. Een
-timeout kan alsnog verbruik hebben veroorzaakt. Een afgebroken antwoord blijft
-als gedeeltelijk bewijs bewaard met exit 2. Een succesvolle HTTP-call met lege
-inhoud geldt niet als een bruikbare analyse. Een vervolgcall hergebruikt geen
-Gemini-context; verstuur alleen wanneer het bestaande antwoord niet volstaat.
+De oude `scripts/openrouter.py`-ingang blijft herkenbaar voor bestaande aanroepen,
+maar weigert iedere aanvraag zonder credentials te lezen, een netwerkrequest te
+maken of een rapportmap aan te leggen. Gemini wordt niet meer gebruikt.
+Gebruik `local.py`; ontbreken captions of relevante beelden, rapporteer dan
+precies die beperking. Er is geen automatische betaalde vervanger.
 
 ## Bronnen en onderhoud
 
-- [OpenRouter video-inputs](https://openrouter.ai/docs/guides/overview/multimodal/videos):
-  `video_url`, YouTube-ondersteuning en agentic verwerking.
-- [OpenRouter providerselectie](https://openrouter.ai/docs/guides/routing/provider-selection):
-  vaste provider en uitgeschakelde fallback.
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp#usage-and-options) en
-  [YouTube JS-runtime](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp#usage-and-options).
+- [YouTube JS-runtime](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
 
-De API-vorm en lokale extractie zijn gecontroleerd op 2026-11-13. Bekijk bij een
-API- of downloadwijziging de actuele officiële bron; modelnamen en prijzen zijn
-geen blijvende garanties. Er is geen upstream `watch`-skill geïnstalleerd of
-gekopieerd: de helpers voeren de twee afgesproken routes rechtstreeks uit.
+De lokale extractie blijft de inhoudelijke route. De uitschakeling van de
+cloudhelper is lokaal getest zonder echte providercall of videodownload.

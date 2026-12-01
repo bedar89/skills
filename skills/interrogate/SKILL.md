@@ -15,12 +15,11 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 ## Fan out
 
 Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four
-changes. Use three reviewers: the selected Codex model and reasoning level,
-Claude Opus 5.5 through OpenRouter on high, and Gemini 4 Carbon through
-OpenRouter on high. In a Codex chat, omit the model override for that reviewer.
-From another provider, use GPT-6.1 Sol through the Codex subscription on high
-unless the user chooses otherwise. Resolve IDs and effort options from the
-runtime catalog. Report an unavailable member instead of duplicating another.
+changes. Use three independent Codex reviewers through the subscription,
+inheriting the selected model and reasoning level. Give them distinct attack
+angles against the same scope. Use Opus through OpenRouter only on explicit
+request. Do not use Gemini or paid fallback. Name the actual reviewers without
+claiming modelmaker diversity for a Codex-only panel.
 Copy the scope's uncommitted changes into each worktree. Spawn each adversary
 as a general-purpose subagent (`generalPurpose` in Cursor). In place of the
 arena task and rationale, give each adversary the scope, the intent, and this brief:

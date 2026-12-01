@@ -53,10 +53,9 @@ missing or pre-failing checks in the brief.
 ## 2. Start Sol
 
 Use the latest available Sol through the Codex subscription, on high, unless
-the user names a version. OpenRouter is an allowed backup for genuine Codex
-unavailability or subscription limits; keep the Sol model and report the
-route change. A task failure or a disagreeing review is not an outage.
-Do not use a separate OpenAI API connection as backup.
+the user names a version. Codex unavailability or subscription limits do not
+authorize paid fallback; report the missing route. This is a Sol review loop.
+A requested Opus review is separate work. Do not use Gemini.
 
 In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
 named a version. Do not hardcode an ID. Record provider, model, and effort

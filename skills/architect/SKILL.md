@@ -28,16 +28,16 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Run the **arena** skill with the design-sketch task and the Phase A grounding artifacts. Pass `references/runner-prompt.md` as each runner's prompt.
 
-Use three runners: the selected Codex model and reasoning level, Claude Opus
-5.5 through OpenRouter on high, and Gemini 4 Carbon through OpenRouter on
-high. In a Codex chat, omit the model override for the Codex runner. From
-another provider, use GPT-6.1 Sol through the Codex subscription on high unless
-the user chooses otherwise. Resolve IDs and options from the runtime catalog.
-Use arena's cross-judge rules with Opus and Gemini as the judge pool. The
-pool supplies one judge from a different modelmaker than the coordinator.
-Report an unavailable member instead of silently changing the panel.
+Use arena's two Codex subscription runners and one fresh Codex judge by default.
+Inherit the selected Codex model and reasoning level. Opus through OpenRouter
+requires an explicit user request. Do not use Gemini or paid fallback. Arena
+owns candidate selection and judging; do not add another panel here.
 
-Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **exhaust-the-design-space** principle skill made concrete. Whole-shape alternatives, not point fixes inside one shape.
+Design it twice across the two runners. Require at least two structurally
+distinct candidates before synthesis, not two complete competing packages from
+each runner. Each runner details its assigned shape and briefly records rejected
+alternatives. Keep the sketch to the affected public interfaces and meaningful
+pseudocode; do not generate a second implementation made of hundreds of stubs.
 
 Screen every candidate against [`references/design-red-flags.md`](references/design-red-flags.md) before synthesis. Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Prefer the design where a change that looks right from one file is right for the whole repo.
 
