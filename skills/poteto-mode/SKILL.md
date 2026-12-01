@@ -16,7 +16,9 @@ Resolve named skills through the runtime's skill catalogue. In a complete checko
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+The Principles section below grounds the relevant decisions. Its summaries are
+enough for routine use. Open a leaf skill only when that decision needs more
+detail; do not load the whole collection to produce citations in the reply.
 
 Remaining triggers:
 
@@ -98,7 +100,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Defaults for every `Task` call.** `run_in_background: true` (a steer or resume of a running agent too, because a foreground call holds your turn while other reports wait), agent mode (readonly strips MCP), file pointers not inlined context. Feature, refactoring, bug-fix, performance, hillclimb, hardest-task, prose, and judgment roles use the selected Codex model and reasoning level. In Codex, omit model overrides. From another provider, use GPT-6.1 Sol through the Codex subscription on high unless the user chooses otherwise. Routed skills and named independent-review roles state their own model choices, roles, and panel sizes.
 
-**Match the route to the role.** Mixed panels use the choices written in the invoked skill. Resolve provider, model ID, and reasoning options through the current runtime catalog. Effort and speed are options, not suffixes to append to provider model IDs. If Codex is genuinely unavailable or limited, an equivalent Codex model through OpenRouter is an allowed backup; report the failed route and the actual backup. Do not use a separate OpenAI API connection as backup. Do not switch provider because code failed or a reviewer disagreed. Report a missing panel member rather than silently replacing it with a duplicate.
+**Match the route to the role.** Mixed panels use the choices written in the invoked skill. Resolve provider, model ID, and reasoning options through the current runtime catalog. Effort and speed are options, not suffixes to append to provider model IDs. Do not use paid fallback when Codex is unavailable or limited. Report the missing route. Paid Opus requires an explicit user request. Do not use Gemini. Do not switch provider because code failed or a reviewer disagreed. Report a missing panel member rather than silently replacing it with a duplicate.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
@@ -109,7 +111,7 @@ You own every subagent's work. Review the diff and write your own summary, don't
 pstack was written for Cursor. In another harness (Claude Code, Codex, Pi, OpenCode, and others), read Cursor-specific instructions in this skill, its playbooks, and the routed skills through these mappings. If you can't tell which harness you are, check which of the paths below exist.
 
 - **Subagents.** `Task` means your subagent tool: `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. Drop parameters your tool doesn't have. `environment: "cloud"` means a Cursor cloud agent. Elsewhere, run that agent locally in its own worktree. If your harness has no subagent tool, as in Pi without an extension, do each delegated step yourself, one after another.
-- **`poteto-agent`.** Where it isn't registered as a subagent, spawn a general subagent whose prompt starts with: "Read <this file's absolute path> in full, including its Principles section, before any work." Then give the task.
+- **`poteto-agent`.** Where it is not registered, give a general subagent the scoped task, the applicable constraints from this skill, relevant source paths, and its completion condition. The worker does not need the coordinator's entire playbook or a tour of every principle. Load a principle file only for a decision that needs its detail; reuse unchanged material after compaction.
 - **Model settings.** Each invoked skill contains its own choices. Use the runtime catalog for actual provider IDs and effort options. Skill instructions do not change the client's selected model or persistent settings.
 - **Transcripts.** Read only the active workspace's sessions, never other projects'. Cursor: the `agent-transcripts/` directory the system prompt names. Claude Code: `~/.claude/projects/<slug>/*.jsonl`, where `<slug>` is the workspace path with every character that isn't a letter or digit turned into "-". Pi: `~/.pi/agent/sessions/--<slug>--/*.jsonl`, where `<slug>` is the workspace path with the leading slash dropped and each "/" turned into "-". Codex: `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, keeping files whose first line has `payload.cwd` equal to the workspace path. OpenCode: `~/.local/share/opencode/storage/`.
 - **Skill folders.** Project: `.cursor/skills/` (Cursor), `.claude/skills/` (Claude Code), `.pi/skills/` (Pi), `.agents/skills/` (Codex, OpenCode, and others). User: `~/.cursor/skills/`, `~/.claude/skills/`, `~/.pi/agent/skills/`, `~/.codex/skills/`, `~/.agents/skills/`.

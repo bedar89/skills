@@ -14,18 +14,29 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Use three runners: the selected Codex model and reasoning level, Claude Opus 5.5 through OpenRouter on high, and Gemini 4 Carbon through OpenRouter on high. In a Codex chat, omit the model override for the Codex runner. From another provider, use GPT-6.1 Sol through the Codex subscription on high unless the user chooses otherwise. Resolve model IDs and effort options from the current runtime catalog. Identify modelmakers from the models, not from their connection. If Codex is genuinely unavailable or limited, an equivalent Codex model through OpenRouter is an allowed backup; report the failure and the route used. A task failure or disagreeing review is not an outage. Do not use a separate OpenAI API connection as backup. Report an unavailable panel member rather than substituting another family or duplicating a seat. Honor a user-requested model race and name every arm. Spawn more runners when the arena covers multiple design directions.
+3. Use two independent Codex runners through the subscription by default. In a Codex chat, inherit the selected model and reasoning level. Give the runners genuinely different whole-shape alternatives to explore. Use Claude Opus through OpenRouter only when the user explicitly requests it; resolve IDs and effort options from the current catalog. Do not use Gemini or a paid fallback for subscription limits. Honor a requested candidate count within these model constraints. State the actual modelmakers; several Codex runners are not a multi-model panel.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
 
-Spawn all N subagents with the available parallel subagent tool. In Cursor, set `run_in_background: true`; omit parameters that the current client does not support. Give each the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
+Spawn all N subagents with the runtime's supported tool. Give each the task,
+the shared grounding, its own output path, a concrete completion condition, and
+instructions to produce the artifact with a short rationale. Scope the artifact
+so a runner can deliver it before another research or compaction cycle. Persist
+a usable draft before optional exploration. Reuse unchanged grounding; repeated
+full reads or an output-limit termination require a smaller task before retry.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one cross-judge from Claude Opus 5.5 or Gemini 4 Carbon through OpenRouter, on high. Spawn one read-only judge subagent. The pool supplies one judge, not two extra reviewers. The judge must come from a different modelmaker than the coordinator; OpenRouter is a connection, not a modelmaker. Resolve IDs and effort options from the current runtime catalog. Try the eligible members in pool order. If none is available, report the missing independent judge and do not claim that cross-judging passed. If the parent's modelmaker is unknown, say the independence check could not run. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with your reading in Phase D. Don't spawn it while candidates are still writing.
+After all Phase B candidates complete, use one fresh read-only Codex judge
+through the subscription. The judge did not author a candidate. This is agent
+independence, not modelmaker diversity. Use Opus only if that paid review was
+explicitly requested. The judge sees the rubric and completed candidates by
+path label, scores each criterion, and recommends a base with rationale. It runs
+in parallel with your reading in Phase D. Do not start another design exploration
+inside the judging task. If the judge cannot run, report the missing verdict.
 
 ## Phase D: Pick a base
 

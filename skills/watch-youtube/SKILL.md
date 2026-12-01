@@ -37,24 +37,15 @@ foutafhandeling. De scripts staan naast deze skill in `scripts/`.
   `transcript.txt`. Bekijk de relevante beelden met de beschikbare image-viewer.
   Het uitvoeren van het
   script op zichzelf betekent niet dat je de beelden bekeken hebt.
-- **Gemini via OpenRouter** past bij een expliciet verzoek, ontbrekend lokaal
-  bewijs of vragen over beweging en geluid. Voer deze betaalde route alleen uit
-  wanneer het verzoek of eerdere expliciete toestemming in de huidige sessie
-  haar dekt. Een lokale fout is op zichzelf geen toestemming: bespreek dan het
-  beschikbare bewijs en bied Gemini aan, met antwoord afwachten. Vraag niet
-  opnieuw wanneer de toestemming al gegeven is. Zeg vóór de call dat de publieke
-  YouTube-link en vraag via OpenRouter naar Google AI Studio gaan en API-tegoed
-  gebruiken. Vraag apart bij gevoelige inhoud of een onverwacht grote opdracht.
-  Wissel niet stilzwijgend van route. `openrouter.py` gebruikt bestaande credentials,
-  staat alleen Google AI Studio toe en rapporteert model, gebruik en kosten.
-- Hergebruik al verzameld materiaal bij vervolgvragen. Download of stuur niet
-  telkens de hele video opnieuw. Gemini-vervolgvragen zijn aparte betaalde
-  requests; bundel samenhangende vragen waar dat helpt.
+- Gebruik geen Gemini of betaalde videofallback. Bij ontbrekende ondertitels of
+  ontoereikende beelden beschrijf je de bewijsgrens. Vraag geen toestemming voor
+  een Gemini-call. De oude `openrouter.py`-ingang weigert iedere aanvraag vóór
+  credentialtoegang of netwerkverkeer.
+- Hergebruik al verzameld materiaal bij vervolgvragen. Download niet telkens
+  de hele video opnieuw.
 
-Gemini levert externe observaties. Controleer doorslaggevende tekst, code en
-getallen zo mogelijk tegen een lokaal beeld of de gelinkte bron. Een heel
-videobestand aanbieden bewijst niet dat het model ieder moment heeft bekeken.
-Lokale intervalbeelden blijven eveneens steekproeven. Zeg kort welke methode
+Controleer doorslaggevende tekst, code en getallen tegen een lokaal beeld of de
+gelinkte bron. Lokale intervalbeelden blijven eveneens steekproeven. Zeg kort welke methode
 en hiaten van belang zijn. Ontbrekende ondertitels zijn geen transcript en een
 visueel antwoord bewijst geen volledige spraakdekking.
 

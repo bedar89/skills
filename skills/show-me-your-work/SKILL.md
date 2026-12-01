@@ -62,15 +62,17 @@ At the end of the run, before handing back, check the log told the truth. Read t
 
 Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
 
-## Cross-model review of the trail
+## Independent review of the trail
 
-After Codex work, use Claude Opus 5.5 on high through OpenRouter as the
-deliberately independent perspective. If the author was Anthropic, use Gemini
-4 Carbon on high through OpenRouter instead. Resolve provider IDs and effort
-options from the current runtime catalog. If that reviewer is unavailable,
-report the gap rather than substituting the author's model family.
+Use a fresh Codex subscription reviewer, inheriting the selected model and
+reasoning level. Use Opus through OpenRouter only on explicit request. Do not
+use Gemini or paid fallback. Describe the review as independent work by another
+agent; do not claim modelmaker diversity for a Codex-only review.
 
-Before handing back, spawn a subagent on a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, use that independent reviewer. Self-review is not a
+substitute. The reviewer reads the trail, its evidence pointers, and relevant
+transcript excerpts; expand the transcript only where a claim remains unclear.
+Flag what the user should pay attention to without repeating the investigation.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

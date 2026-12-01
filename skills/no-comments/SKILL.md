@@ -9,9 +9,9 @@ disable-model-invocation: true
 Use the selected Codex model and reasoning level for this skill and its ordinary
 workers. In Codex, omit model overrides. From another provider, use GPT-6.1 Sol
 through the Codex subscription on high unless the user chooses otherwise.
-Resolve IDs and options from the runtime catalog. Only genuine Codex
-unavailability or limits allow an equivalent model through OpenRouter as backup;
-report the route change. Do not use a separate OpenAI API connection as backup.
+Resolve IDs and options from the runtime catalog. Codex unavailability or
+subscription limits do not authorize a paid fallback. Report the unavailable
+route. Paid Opus requires an explicit user request; do not use Gemini.
 
 Spawn Comment Sicko. Act on accepted findings.
 

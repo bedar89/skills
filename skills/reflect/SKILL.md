@@ -36,7 +36,7 @@ One message, three `Task` calls, `subagent_type: generalPurpose`, agent mode (`r
 
 **Other harnesses.** The spawns in this skill use Cursor's `Task` tool. In another harness, use its subagent tool: `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. Keep the prompt and the model. Drop parameters your tool doesn't have. If your harness has no subagent tool, as in Pi without an extension, run each role yourself, one after another.
 
-All three reviewers and the separate synthesizer use the selected Codex model and reasoning level. In Codex, omit model overrides. From another provider, use GPT-6.1 Sol through the Codex subscription on high unless the user chooses otherwise. Resolve IDs and options from the runtime catalog. If Codex is genuinely unavailable or limited, an equivalent model through OpenRouter is an allowed backup; report the failed route and the backup. A task failure or disagreeing review is not an outage. Do not use a separate OpenAI API connection as backup. Keep the three review roles and separate synthesis.
+All three reviewers and the separate synthesizer use the selected Codex model and reasoning level. In Codex, omit model overrides. From another provider, use GPT-6.1 Sol through the Codex subscription on high unless the user chooses otherwise. Resolve IDs and options from the runtime catalog. Do not use a paid fallback when Codex is unavailable or limited; report the missing route. Paid Opus requires an explicit user request. Do not use Gemini. Keep the three review roles and separate synthesis.
 
 | Lens | Model | Prompt template |
 |---|---|---|
