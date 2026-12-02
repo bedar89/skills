@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing for Agents"
+  short_description: "Improve instructions that agents follow"
+policy:
+  allow_implicit_invocation: false
