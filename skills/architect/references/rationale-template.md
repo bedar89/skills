@@ -32,4 +32,4 @@ The prose that ships alongside the type sketch. One page. Sentence-case headings
 
 ## Next implementation step
 
-*The first thing to build against the sketch. One sentence. What you'd start writing immediately after synthesis (or after Phase D sign-off, if a checkpoint was opted into).*
+*The first thing to build against the sketch. One sentence. This is a proposal for the implementation owner, not an instruction to start writing in design-only mode. In design and implementation mode, it follows synthesis or the opted-in checkpoint.*

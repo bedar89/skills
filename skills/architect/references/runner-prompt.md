@@ -1,8 +1,11 @@
 # Architect runner prompt
 
-The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the Phase A grounding artifacts, the isolated working directory, and the path to write outputs. The working directory is a git worktree when available, otherwise a per-runner subdirectory under the sketch dir. What matters is independence between candidates.
+The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the Phase A grounding artifacts, the isolated working directory, and the path to write outputs. For design-only work, use a per-runner scratch directory outside the project and read its source in place. Do not create a worktree, branch, ref, or project Git metadata. Other tasks may use a git worktree when authorized, otherwise a per-runner subdirectory under the sketch dir. What matters is independence between candidates.
 
 You are producing one candidate design, not coordinating the architect workflow.
+Write only inside your assigned output directory. Read the project under study
+without editing its source, tests, configuration, or adding scaffold files.
+Types, signatures, and pseudocode belong to the design package.
 Do not invoke architect or arena, spawn agents, or start a review panel. Use the
 supplied grounding and inspect only task-relevant source gaps. Output a compact
 candidate design package: public types and signatures, a small module map, and a
