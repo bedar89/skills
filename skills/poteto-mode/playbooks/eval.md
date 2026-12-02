@@ -12,6 +12,11 @@
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
 - Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
 
+For an optional bounded trial of reporting, design handoff, or read-only scope,
+use the [behavior scenarios](../references/behavior-scenarios/README.md). Their
+route-trial instructions distinguish partial shielding from the full blinding
+required here. Do not treat either as a general model-quality score.
+
 **Steps:**
 
 1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.

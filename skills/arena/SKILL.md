@@ -15,7 +15,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Use two independent Codex runners through the subscription by default. In a Codex chat, inherit the selected model and reasoning level. Give the runners genuinely different whole-shape alternatives to explore. Use Claude Opus through OpenRouter only when the user explicitly requests it; resolve IDs and effort options from the current catalog. Do not use Gemini or a paid fallback for subscription limits. Honor a requested candidate count within these model constraints. State the actual modelmakers; several Codex runners are not a multi-model panel.
-4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill. For design-only work, use separate scratch directories outside the project and read its source in place. Do not create worktrees, branches, refs, or project Git metadata in that mode.
 
 ## Phase B: Fan out
 

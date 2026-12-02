@@ -56,7 +56,7 @@ Report what you found in two lines, then ask only what's left.
 
 ### Step 2: Four questions, each with a default
 
-Follow the one-question-at-a-time discipline from `interview-me`, with one change: every question here has a default, so "I don't know" is a complete answer that still produces a working config.
+Ask one question at a time and wait for its answer before the next. Offer the stated default with every question, so "I don't know" is enough to continue with a working config.
 
 ```
 Q1: Beyond the floor, which of these do you want enforced?
@@ -137,7 +137,7 @@ number and no command in this column is an aspiration, not a constraint.
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
 ```
 
-Then add one line to `AGENTS.md` and `CLAUDE.md`: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
+When the task includes updating project instructions, add this line to the project's existing instruction file: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.` Follow the project's choice of instruction file. Do not create a second one.
 
 ### Step 4: Install what each dimension needs
 
@@ -305,13 +305,12 @@ The skill was applied correctly when:
 - [ ] At least one constraint is external (not judged by this project's own tests)
 - [ ] Measured-only metrics record today's value and a direction
 - [ ] Exceptions have an owner and an expiry date
-- [ ] `AGENTS.md` or `CLAUDE.md` points at the file
+- [ ] When project-instruction updates are authorized, the existing instruction file points at `CONSTRAINTS.md`
 - [ ] A trial run on the current branch produces no failures the user disagrees with
 - [ ] Each enforced command fails on a deliberate violation and scanner error, passes a clean control, and preserves the agreed severity threshold
 
 ## See Also
 
-- `interview-me` — the one-question-at-a-time discipline this skill's intake borrows
 - `code-review-and-quality` — how to review; this skill decides what the review enforces
 - `ci-cd-and-automation` — building the pipeline these constraints run in
 - `test-driven-development` — the suite that coverage and mutation constraints measure

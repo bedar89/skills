@@ -8,9 +8,25 @@ disable-model-invocation: true
 
 Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. Synthesize across multiple model perspectives, then fill in code against the chosen sketch.
 
+## Choose the endpoint
+
+Use **design-only** when the user asks for a design without implementation, or
+when a calling workflow will delegate implementation itself. Run Ground and
+Sketch, then return the synthesized package to the caller. Write designs only
+to the assigned output directory outside the project under study. Do not edit
+its source, tests, configuration, or add scaffold files. Pass this boundary to
+every runner and to Arena. Use separate scratch directories and read the project
+in place; do not create worktrees, branches, refs, or project Git metadata. The
+caller owns the next implementation step; no human checkpoint
+is needed merely to return the package.
+
+Otherwise, use **design and implementation** within the requested task. Keep the
+existing implementation flow and optional human checkpoint below. Neither mode
+authorizes commits or publication by itself.
+
 ## Start
 
-Open a todolist with one entry per phase before starting.
+Open a todolist with one entry per applicable phase before starting. In design-only mode, end after Sketch and return the package; Agree, Implement, and Scrap do not run.
 
 1. Ground
 2. Sketch
@@ -47,11 +63,11 @@ Arena returns one synthesized design package. Its synthesis decision fills the r
 
 ## Phase C: Agree (opt-in)
 
-Default: proceed directly to implementation with the synthesized design. No human checkpoint.
+In design and implementation mode, proceed directly to implementation with the synthesized design by default. No human checkpoint. Design-only has already returned to its caller.
 
 Opt in to a checkpoint when the invoker explicitly asks: "/architect with checkpoint," "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-The synthesis can ship as its own commit either way, as the "scaffold first" mode of the **foundational-thinking** principle skill. Planned and scoped breakage during fill-in is fine, per the **outcome-oriented-execution** principle skill. For adversarial pressure on the design before implementing, run the **interrogate** skill on the synthesized sketch.
+When commits are part of the task, the synthesis can ship as its own commit, as the "scaffold first" mode of the **foundational-thinking** principle skill. Planned and scoped breakage during fill-in is fine, per the **outcome-oriented-execution** principle skill. For adversarial pressure on the design before implementing, run the **interrogate** skill on the synthesized sketch.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 

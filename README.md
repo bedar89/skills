@@ -27,21 +27,60 @@ $better-layout Review this settings screen. Make the grouping and reading order 
 $council Review this proposal. Report the findings without changing any files.
 ```
 
-For existing repository improvements, name the repository and the problem you
-want to solve. These three skills are explicitly invoked:
+### Reproduce and fix a bug
+
+The paths in these examples stand for files in your own project.
+
+```text
+$poteto-mode src/double.js returns undefined for zero. Reproduce the failure, fix it, and show the same call working afterward. Keep the change local.
+```
+
+The [bug-fix route](skills/poteto-mode/playbooks/bug-fix.md) captures the failure, finds its cause, makes the change, and
+checks the result. It ends with the change and evidence. Commits and a PR need
+a delivery request.
+
+### Investigate architecture before changing it
 
 ```text
 $improve-codebase-architecture Small account changes touch too many files. Find useful improvements. Do not edit the source.
+```
 
-$code-simplification Simplify this module while preserving all behavior. Do not commit.
+The [architecture scan](skills/improve-codebase-architecture/SKILL.md) returns
+supported candidates and a visual report. Choosing a candidate does not start
+implementation. For design work before a later implementation owner takes over,
+[architect](skills/architect/SKILL.md) can return a design-only package.
 
+### Simplify working code
+
+```text
+$code-simplification Simplify src/format-name.js while preserving its outputs, errors, side effects, and ordering. Do not commit.
+```
+
+[Code simplification](skills/code-simplification/SKILL.md) reads the callers,
+makes the bounded refactor, and compares behavior before and after. Use
+[deslop](skills/deslop/SKILL.md) for cleanup of unnecessary additions in the
+current branch diff instead.
+
+### Take a change to a PR without merging
+
+```text
+$full-stop Finish this change, prove it, open the PR, and address the required checks and review. Leave it ready for me to merge.
+```
+
+[Full-stop](skills/full-stop/SKILL.md) includes the commit, push, PR, and review
+work for the task. It leaves the PR unmerged and prevents automatic merging.
+Use [full-send](skills/full-send/SKILL.md) only when you also want the agent to
+merge after its gates pass.
+
+For agent instructions, use
+[writing-for-agents](skills/writing-for-agents/SKILL.md):
+
+```text
 $writing-for-agents Make this AGENTS.md clearer and remove duplication. Preserve every obligation and permission boundary.
 ```
 
-The architecture scan proposes changes. Choose a candidate before requesting
-implementation. `code-simplification` can refactor a named existing module;
-`deslop` cleans unnecessary additions in the branch diff. `writing-for-agents`
-works on agent instructions, not a general documentation accuracy audit.
+The architecture scan, code simplification, and writing-for-agents are explicitly
+invoked. Choose the task you need; these examples are independent routes.
 
 If the problem is unclear and the separate `improve:improve` plugin is available,
 use it for a broad assessment, starting with your concrete difficulty. It is an
