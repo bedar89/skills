@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Simplification"
+  short_description: "Simplify chosen code while preserving behavior"
+policy:
+  allow_implicit_invocation: false

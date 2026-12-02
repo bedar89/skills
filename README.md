@@ -27,6 +27,27 @@ $better-layout Review this settings screen. Make the grouping and reading order 
 $council Review this proposal. Report the findings without changing any files.
 ```
 
+For existing repository improvements, name the repository and the problem you
+want to solve. These three skills are explicitly invoked:
+
+```text
+$improve-codebase-architecture Small account changes touch too many files. Find useful improvements. Do not edit the source.
+
+$code-simplification Simplify this module while preserving all behavior. Do not commit.
+
+$writing-for-agents Make this AGENTS.md clearer and remove duplication. Preserve every obligation and permission boundary.
+```
+
+The architecture scan proposes changes. Choose a candidate before requesting
+implementation. `code-simplification` can refactor a named existing module;
+`deslop` cleans unnecessary additions in the branch diff. `writing-for-agents`
+works on agent instructions, not a general documentation accuracy audit.
+
+If the problem is unclear and the separate `improve:improve` plugin is available,
+use it for a broad assessment, starting with your concrete difficulty. It is an
+advisor, not the implementation step. For measured performance work, use the
+existing `benchmark-checklist`. No additional workflow is required.
+
 Council uses independent Codex subscription reviewers by default. Arena and
 architect use two Codex candidates and one fresh judge. These are independent
 agents from one modelmaker. Paid Claude Opus through OpenRouter requires an
@@ -47,6 +68,7 @@ Project instructions and the scope of the request still apply. For delivery,
 | [define-goal](skills/define-goal/SKILL.md) | Turn an idea into a concrete goal with measurable success criteria. |
 | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Check that the agent understands the goal before work starts. |
 | [architect](skills/architect/SKILL.md) | Work out types, interfaces, and module boundaries before implementation. |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Survey existing architecture from a concrete pain point and compare proposals without editing source. |
 | [arena](skills/arena/SKILL.md) | Compare parallel attempts and combine the strongest parts. |
 | [swarm](skills/swarm/SKILL.md) | Split independent work across agents and return one report. |
 | [figure-it-out](skills/figure-it-out/SKILL.md) | Develop a verifiable approach for a large or unfamiliar task. |
@@ -82,6 +104,7 @@ Project instructions and the scope of the request still apply. For delivery,
 | [sol-loop](skills/sol-loop/SKILL.md) | Repeat review with one reviewer until the findings are resolved. |
 | [interrogate](skills/interrogate/SKILL.md) | Challenge a change or design and prove the findings through execution. |
 | [deslop](skills/deslop/SKILL.md) | Remove unnecessary additions and style drift from the branch diff. |
+| [code-simplification](skills/code-simplification/SKILL.md) | Simplify a chosen working module or diff while preserving observable behavior. |
 | [no-comments](skills/no-comments/SKILL.md) | Review comments and look for constraints that belong in code. |
 | [correct](skills/correct/SKILL.md) | Prevent a recurring mistake through structure, types, lint, or tests. |
 | [reflect](skills/reflect/SKILL.md) | Review a session for lessons that belong in existing skills. |
@@ -107,6 +130,7 @@ Project instructions and the scope of the request still apply. For delivery,
 | [teach](skills/teach/SKILL.md) | Combine how something works with why it was built that way. |
 | [bro](skills/bro/SKILL.md) | Restate the last explanation in plain language. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Write and review technical documentation. |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Improve selected agent instructions, references, and completion criteria without weakening their rules. |
 | [unslop](skills/unslop/SKILL.md) | Cut filler, inflated language, and common agent-writing habits. |
 | [recall](skills/recall/SKILL.md) | Reconstruct recent work from history and the current state. |
 | [handoff-small](skills/handoff-small/SKILL.md) | Save a brief session handoff in a temporary file. |
@@ -260,6 +284,7 @@ This collection includes skills based on work by:
 - [Ayoub Ghriss, i-have-adhd](https://github.com/ayghri/i-have-adhd).
 - [HumanLayer, skills](https://github.com/humanlayer/skills).
 - [Addy Osmani, agent-skills](https://github.com/addyosmani/agent-skills).
+- [Matt Pocock, skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643).
 - [Jakub Krehel, skills](https://github.com/jakubkrehel/skills).
 - [Cursor, cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit).
 
