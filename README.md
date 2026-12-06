@@ -183,6 +183,22 @@ Project instructions and the scope of the request still apply. For delivery,
 | [watch-youtube](skills/watch-youtube/SKILL.md) | Discuss a YouTube video using its images, speech, and timestamps. |
 | [i-have-adhd](skills/i-have-adhd/SKILL.md) | Adapt replies with clear next actions, numbered steps, and fewer tangents. |
 
+### 3D models and printing
+
+| Skill | What it does |
+| --- | --- |
+| [3d-file-toolkit](skills/3d-file-toolkit/SKILL.md) | Inspect mesh files and produce exact interactive previews or PNG thumbnails. |
+| [solidcraft-modeling](skills/solidcraft-modeling/SKILL.md) | Build parametric parts through SolidCraft MCP or CLI. |
+| [solidcraft-editing](skills/solidcraft-editing/SKILL.md) | Modify an existing SolidCraft design through parameters and features. |
+| [solidcraft-checking](skills/solidcraft-checking/SKILL.md) | Check SolidCraft geometry, parameter ranges and reference designs. |
+| [prusa-mk4-mmu3-print](skills/prusa-mk4-mmu3-print/SKILL.md) | Prepare Prusa MK4/MMU3 prints and inspect actual G-code thumbnails and filament evidence. |
+
+The mesh toolkit requires Python and NumPy. The Prusa preflight helper also
+requires Pillow with QOI support. Install SolidCraft separately for its CAD
+commands, and PrusaSlicer for slicing. These skills do not install applications
+or authorize queue changes. Keep private model files and printer credentials
+outside the collection.
+
 ### Engineering principles
 
 These focused skills cover recurring decisions. Other skills can load them when
@@ -301,6 +317,19 @@ pull-request commits for recognizable tokens and keys. It runs locally on the
 CI runner, requires no Gitleaks account or API key, and redacts findings in logs.
 It does not identify every kind of personal information.
 
+Reading QOI previews in the preflight helper needs Pillow 9.5+. For the mesh
+and thumbnail tests, install NumPy, Pillow 11.3+ (QOI saving) and pytest, then run:
+
+```text
+python -m pytest skills/3d-file-toolkit/tests -q
+python skills/prusa-mk4-mmu3-print/scripts/test_preflight.py
+```
+
+The mesh suite omits five optional 3DBenchy cases when that fixture is absent.
+SolidCraft checking also includes live CLI tests; see its skill for the optional
+STEP comparison dependencies. The recorded Windows 0.56 checks do not require
+or modify a user's open design.
+
 These checks do not prove that an agent follows a skill correctly. They do not
 execute paid model calls, live media downloads, or the Windows PowerShell tests.
 External URLs and links to page sections are not checked automatically. Verify
@@ -325,6 +354,8 @@ This collection includes skills based on work by:
 - [Addy Osmani, agent-skills](https://github.com/addyosmani/agent-skills).
 - [Matt Pocock, skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643).
 - [Jakub Krehel, skills](https://github.com/jakubkrehel/skills).
+- [Enrico / KB Rides, 3d-file-toolkit](https://github.com/Kikobuf/3d-file-toolkit/tree/5b23a55d39241a003e5fc4064243c3ad6d30a8c7).
+- [SolidCraft contributors, SolidCraft skills](https://github.com/tangency-labs/solidcraft/tree/ab809e22d376cf49f4bfc7e88c0273657f4c1455/skills).
 - [Cursor, cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit).
 
 Local adaptations include Forgejo support, model choices written per skill,
