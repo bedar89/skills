@@ -205,3 +205,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Enrico / KB Rides ? 3D File Toolkit
+
+The scripts, fixture generator, cube fixtures and upstream tests in
+`skills/3d-file-toolkit` come from Kikobuf/3d-file-toolkit commit
+`5b23a55d39241a003e5fc4064243c3ad6d30a8c7`. The MIT copyright and license are
+preserved in [the skill's LICENSE](skills/3d-file-toolkit/LICENSE).
+Bedar's adaptations add T3 integration instructions and `scripts/render_t3.py`.
+The optional 3DBenchy fixture and unrelated package/docs files are not included.
+
+## SolidCraft contributors
+
+The three `solidcraft-*` skills, including checking helpers and templates,
+come from tangency-labs/solidcraft commit
+`ab809e22d376cf49f4bfc7e88c0273657f4c1455`. The selected upstream MIT license is
+preserved beside [modeling](skills/solidcraft-modeling/LICENSE),
+[editing](skills/solidcraft-editing/LICENSE) and
+[checking](skills/solidcraft-checking/LICENSE).
+
+Local checking adaptations record SolidCraft 0.56 behavior and separate warning
+reporting tests from a historical geometry operation that no longer warns.

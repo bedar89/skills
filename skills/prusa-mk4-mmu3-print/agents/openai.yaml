@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prusa MK4 / MMU3 printvoorbereiding"
+  short_description: "Slice, previews en filament controleren voor Bedar"
