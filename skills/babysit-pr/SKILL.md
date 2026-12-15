@@ -36,6 +36,11 @@ branch conflicts.
   the user's inbox. When you stop (ready, blocked, or asking the user a question),
   call `unwatch_pull_request` first. A merge or close ends the watch on its
   own.
+- **Late Forgejo results.** If a requested check can arrive after merge,
+  save the full PR head SHA before merging. The PR overview can omit late
+  results. Use `forgejo_get_commit_statuses` or the commit statuses route in
+  [Forgejo operations](../file-pr/references/forgejo.md) for that SHA.
+  If the expected context is missing, report its result as unconfirmed.
 - **"Stopped watching, could not read it"** usually means GitHub's rate limit
   is used up. Run `gh api rate_limit --jq .resources.graphql` before you
   watch again. If `remaining` is near 0, wait for `reset` with one background
