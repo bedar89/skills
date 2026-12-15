@@ -59,6 +59,12 @@ input or a duplicate watcher. `--until green` covers checks only;
 `--until any-change` returns after a new event. Restart after handling an event
 or pushing a fix. Use one watcher per PR and release it on handoff.
 
+If a requested result can arrive after merge, save the full PR head SHA
+before merging and refresh it after any push. Both watchers stop at merge
+and the PR overview can omit late results. After merge, check the saved SHA
+with `forgejo_get_commit_statuses` or the commit statuses endpoint above.
+If the expected context is missing, report its result as unconfirmed.
+
 Before reporting readiness, read the current head, base, exact-head checks,
 required approvals, unresolved feedback, and mergeability. Check freshness
 against the actual remote base. Missing or unreadable evidence stays unknown.
