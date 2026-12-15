@@ -227,3 +227,12 @@ preserved beside [modeling](skills/solidcraft-modeling/LICENSE),
 
 Local checking adaptations record SolidCraft 0.56 behavior and separate warning
 reporting tests from a historical geometry operation that no longer warns.
+
+## Julien Thibeaut
+
+[extract-taste](skills/extract-taste/SKILL.md) en [refine-taste](skills/refine-taste/SKILL.md)
+zijn aangepast uit [ibelick/skills](https://github.com/ibelick/skills/tree/9cbc21ecaadc099e4ba6478b051b615cbe9d066a).
+De MIT-licentie staat bij [extract-taste](skills/extract-taste/LICENSE) en
+[refine-taste](skills/refine-taste/LICENSE). Het canvas bevat ook
+[Neueface/annotate](https://github.com/Neueface/annotate/tree/0cdff15).
+Bewaar de [MIT-licentie van het canvas](skills/extract-taste/canvas/LICENSE) bij kopieën.

@@ -118,9 +118,17 @@ Project instructions and the scope of the request still apply. For delivery,
 | Skill | What it does |
 | --- | --- |
 | [design-craft](skills/design-craft/SKILL.md) | Carry an interface from design choices through implementation and visual checks. |
+| [extract-taste](skills/extract-taste/SKILL.md) | Measure a visual reference and test its style on new content in a local HTML canvas. |
+| [refine-taste](skills/refine-taste/SKILL.md) | Turn feedback into a new canvas version and keep earlier versions and decisions. |
 | [better-layout](skills/better-layout/SKILL.md) | Improve grouping, alignment, reading order, and responsive structure. |
 | [better-ui](skills/better-ui/SKILL.md) | Refine surfaces, icons, shadows, and motion. |
 | [show-me](skills/show-me/SKILL.md) | Explain a topic through diagrams, code sketches, or focused HTML artifacts. |
+
+Use these canvases when a reference needs closer study. For example, ask
+`$extract-taste Study this screenshot and try its typography on an empty state.`
+Then try `$refine-taste Keep the type scale from v1 and make the rows more compact.`
+Open the HTML locally and paste comments into chat. The viewer needs no server.
+`design-craft` handles the screen alternatives and selection.
 
 ### Check code and behavior
 
@@ -317,6 +325,10 @@ pull-request commits for recognizable tokens and keys. It runs locally on the
 CI runner, requires no Gitleaks account or API key, and redacts findings in logs.
 It does not identify every kind of personal information.
 
+To test reference capture locally, run `node --test skills/extract-taste/measure.test.mjs`
+with Node 18+ and Chromium. Set `CHROME_PATH` for a custom browser location.
+The test uses a local page. FFmpeg is optional for video references.
+
 Reading QOI previews in the preflight helper needs Pillow 9.5+. For the mesh
 and thumbnail tests, install NumPy, Pillow 11.3+ (QOI saving) and pytest, then run:
 
@@ -353,6 +365,7 @@ This collection includes skills based on work by:
 - [HumanLayer, skills](https://github.com/humanlayer/skills).
 - [Addy Osmani, agent-skills](https://github.com/addyosmani/agent-skills).
 - [Matt Pocock, skills](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643).
+- [Julien Thibeaut, skills](https://github.com/ibelick/skills/tree/9cbc21ecaadc099e4ba6478b051b615cbe9d066a) and [Neueface, annotate](https://github.com/Neueface/annotate/tree/0cdff15).
 - [Jakub Krehel, skills](https://github.com/jakubkrehel/skills).
 - [Enrico / KB Rides, 3d-file-toolkit](https://github.com/Kikobuf/3d-file-toolkit/tree/5b23a55d39241a003e5fc4064243c3ad6d30a8c7).
 - [SolidCraft contributors, SolidCraft skills](https://github.com/tangency-labs/solidcraft/tree/ab809e22d376cf49f4bfc7e88c0273657f4c1455/skills).

@@ -24,6 +24,10 @@ For an existing product, extend its approved visual language. Treat an already s
 
 For a new product or unresolved direction, examine a few relevant references. Prefer real application journeys to decorative landing pages; available local sources are valid when external access is unavailable or prohibited. Identify the source and screens or behavior actually inspected, and state missing access rather than implying inspection. Explain what each reference contributes to this product: information structure, density, typography, navigation, or interaction. Separate useful principles from features and styling that do not fit. Do not impose Linear, Apple, a fashionable font pair, a card grid, or a particular library as the default answer.
 
+When a reference needs closer study, use [extract-taste](../extract-taste/SKILL.md) for a local canvas per source and test each style on new content. Use [refine-taste](../refine-taste/SKILL.md) when feedback calls for a revision. Skip both when the direction is settled. A canvas can inform the HTML alternatives below. Choosing a palette or a type scale alone leaves screen composition and interaction open.
+
+During implementation, map selected choices onto project tokens and components. Preserve accessibility, approved designs and established conventions. Use [better-layout](../better-layout/SKILL.md) for grouping and responsive structure and [better-ui](../better-ui/SKILL.md) for unresolved polish. A measured value cannot override a project decision.
+
 Choose dependencies after understanding the design. Reuse suitable project components. Consider an existing styled library or unstyled primitives when they solve actual interaction needs; weigh visual control, accessibility, stack fit, licensing, maintenance, and migration cost. No paid dependency or unrelated installation as a side effect.
 
 ## Explore real alternatives when needed

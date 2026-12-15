@@ -1,17 +1,17 @@
 ---
 name: better-ui
-description: Polishes surfaces, icons and motion with exact values for border radius, optical alignment, shadows, icon states and animation.
+description: Polishes surfaces, icons and motion with fallback values for border radius, optical alignment, shadows, icon states and animation.
 ---
 
 # UI polish
 
-This skill holds the visual polish for surfaces, icons and motion, with the exact value each detail takes. It applies once the underlying interaction is sound, and a polish finding never outranks a broken interaction.
+Apply polish once the underlying interaction works. Prioritize accessibility, including visible focus, contrast and reduced motion.
 
-## Exact values, optional polish
+## Choose values
 
-The values below are exact, not ranges to approximate. `cubic-bezier(0.2, 0, 0, 1)` is not `cubic-bezier(0.4, 0, 0.2, 1)`, and `0.96` is not `0.95`. The optical nudges and the concentric padding cutoff are the exceptions. They are starting points, judged by eye.
+Keep the project's component library, tokens, density and motion language. Honor the approved design and any explicitly selected exceptions in scope. For example, keep a deliberate shadow-free style or a project button with colour feedback and no press scale. A measured reference or an unapproved canvas variant is only a proposal.
 
-Keep the project's component library, tokens and density, and match its motion language wherever no rule here gives a value. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding.
+Use the recipes and review table below where the project leaves a choice open. In that case use the stated values exactly. Optical nudges and the concentric padding cutoff are starting points to judge by eye. Flag inconsistent treatment of equivalent states within the project.
 
 Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`, except directional icon mirroring. Color tokens and contrast measurement belong to `better-colors`.
 
@@ -49,7 +49,7 @@ Every animated state change also leaves a static cue in the form of a color, ico
 
 ## Gate motion behind the reduced-motion preference
 
-`better-accessibility` owns the requirement, and no recipe here ships without it. Run movement, scale and blur only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly. Recipes for CSS, Tailwind and Motion are in [animations.md](animations.md#reduced-motion-fallback).
+`better-accessibility` owns the requirement, and no recipe here ships without it. Run movement, scale and blur only under `prefers-reduced-motion: no-preference`. Under reduced motion, use the project’s static state or a simple opacity cross-fade. Recipes for CSS, Tailwind and Motion are in [animations.md](animations.md#reduced-motion-fallback).
 
 ## Stagger infrequent entrances by 100ms
 
