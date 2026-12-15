@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schermoverzicht</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1640px;padding:clamp(12px,3vw,44px);font:15px/1.45 system-ui;color:#222937;background:#f4f5f8}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.2;letter-spacing:-.03em;margin:0}
+p{margin:8px 0;color:#50596d;max-width:82ch}
+header,dialog div{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+header{margin:20px 0}
+label{display:grid;gap:4px;color:#50596d;font-size:13px;font-weight:600;max-width:100%}
+select,button{cursor:pointer;border:1px solid #c8cdda;border-radius:9px;background:white;color:#222937;font:inherit;min-height:44px;padding:8px 12px;max-width:100%}
+select{font-size:16px;min-width:0}
+output{margin:auto 0 11px auto;font-variant-numeric:tabular-nums}
+h2{font-size:19px;margin:28px 0 12px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr));gap:26px 18px;align-items:start}
+figure{margin:0;min-width:0;max-width:680px}
+figcaption{font-weight:650;margin-bottom:8px;overflow-wrap:anywhere}
+figure button{display:block;width:100%;padding:0;overflow:hidden;cursor:zoom-in}
+figure button:hover{border-color:#355ed7}
+img{display:block;max-width:100%;margin:auto}
+figure img{width:100%}
+figure p{font-size:14px}
+dialog{max-width:98%;max-height:96%;border:0;border-radius:12px;padding:0 12px 12px;background:white;color:#222937}
+dialog::backdrop{background:#121829ce}
+dialog div{position:sticky;top:0;left:0;padding:8px 0;background:white;justify-content:space-between;align-items:center}
+dialog img{max-width:none}
+dialog.fit img{max-width:100%}
+</style>
+<h1></h1>
+<p id="context"></p>
+<header>
+  <label>Weergave<select id="variant"></select></label>
+  <label>Taak<select id="group"><option>Alle schermen</option></select></label>
+  <output aria-live="polite"></output>
+</header>
+<main></main>
+<dialog class="fit" aria-labelledby="caption">
+  <div><strong id="caption"></strong><button id="zoom">Ware grootte</button><button id="close">Sluiten</button></div>
+  <img alt="">
+</dialog>
+<script>
+const {title, context, variants, screens} = /*DATA*/
+const $ = selector => document.querySelector(selector)
+const variant = $('#variant'), group = $('#group'), dialog = $('dialog')
+document.title = $('h1').textContent = title
+$('#context').textContent = context
+for (const value of variants) variant.add(new Option(value))
+const groups = [...new Set(screens.map(s => s.group))]
+for (const value of groups) group.add(new Option(value))
+function draw() {
+  const selected = group.selectedIndex ? [group.value] : groups
+  const index = variant.selectedIndex
+  const total = screens.filter(s => selected.includes(s.group)).length
+  let loaded = 0
+  const count = () => { $('output').textContent = loaded + ' van ' + total + ' in beeld' }
+  count()
+  $('main').replaceChildren()
+  for (const task of selected) {
+    const heading = document.createElement('h2')
+    heading.textContent = task
+    const grid = document.createElement('section')
+    $('main').append(heading, grid)
+    for (const screen of screens) {
+      if (screen.group === task) grid.append(card(screen, index, () => { loaded++; count() }))
+    }
+  }
+}
+function card({name, shots, note}, index, onLoad) {
+  const figure = document.createElement('figure')
+  const caption = document.createElement('figcaption')
+  caption.textContent = name
+  figure.append(caption)
+  if (shots[index]) {
+    const button = document.createElement('button')
+    const img = new Image()
+    img.alt = name + ' · ' + variants[index]
+    img.onload = () => { if (figure.isConnected) onLoad() }
+    img.onerror = () => button.replaceWith('Afbeelding onleesbaar')
+    img.src = shots[index]
+    button.append(img)
+    button.onclick = () => {
+      $('#caption').textContent = img.alt
+      $('dialog img').src = img.src
+      dialog.classList.add('fit')
+      $('#zoom').textContent = 'Ware grootte'
+      dialog.showModal()
+      dialog.scrollTo(0, 0)
+    }
+    figure.append(button)
+  } else figure.append('Niet vastgelegd')
+  if (note) {
+    const p = document.createElement('p')
+    p.textContent = note
+    figure.append(p)
+  }
+  return figure
+}
+$('#zoom').onclick = () => {
+  $('#zoom').textContent = dialog.classList.toggle('fit') ? 'Ware grootte' : 'Passend'
+  dialog.scrollTo(0, 0)
+}
+$('#close').onclick = () => dialog.close()
+variant.onchange = group.onchange = draw
+draw()
+</script>
+</html>

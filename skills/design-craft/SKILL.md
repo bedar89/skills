@@ -1,6 +1,6 @@
 ---
 name: design-craft
-description: "Design coherent, distinctive application interfaces and carry the agreed design through implementation and rendered verification. Use for new app design, substantial UI changes, meaningful design alternatives, or visual consistency reviews. Not for routine copy edits, mechanical fixes, or backend work."
+description: "Design coherent, distinctive application interfaces and carry the agreed design through implementation and rendered verification. Use for new app design, substantial UI changes, meaningful design alternatives, cross-page screen overviews, or visual consistency reviews. Not for routine copy edits, mechanical fixes, or backend work."
 ---
 
 # Design craft
@@ -17,6 +17,12 @@ Choose the authorized mode before proceeding. Research and critique produce evid
 - Distinguish example incidents and fixture data from product requirements. Turn an example into a default, category, or permanent choice only when the product need is established.
 - Explicitly choose the device strategy from the task: phone-led, desktop-led with a considered compact layout, or equally important across sizes. If the brief gives no narrower target, design for phone, tablet, and desktop. Responsive quality is part of delivery, not later polish.
 - Establish a concise design brief: target outcome, surfaces and states in scope, identity to preserve or establish, device strategy, constraints, and acceptance evidence. In research/critique, keep it in the response; in exploration, with the mocks; in implementation, use the project's existing design owner or task notes. Do not create a parallel specification when one exists.
+
+## Show the product side by side
+
+For multi-screen design work and consistency reviews, build and deliver one [local screen overview](references/screen-overview.md) by default. Start from the running product when available. Inventory all pages, compare equivalent states and show coverage gaps. For implementation, refresh the overview after the changes. For a new design, label mock screens until the running product can replace them.
+
+Use the same overview throughout the task, including layout and polish reviews. A single-screen fix only needs its affected views and shared callers. No reference extraction, external design service or new design direction is required.
 
 ## Establish direction before styling
 
