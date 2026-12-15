@@ -37,6 +37,13 @@ instructions mark a delegate as non-blocking, do not wait for it; treat a
 late result as feedback and do not record its score.
 
 For a code review, ask each delegate for a score out of 10.
+Ask delegates to name the workflows each score covers. For UI reviews, score
+visual quality, icon recognition without tooltips, and usability separately
+using actual renders at the user's working size and interaction tests.
+Treat each user-specified minimum as a completion condition. Tackle the weakest
+failing criterion first and retest until all required scores pass or a concrete
+blocker prevents progress. Never average away a failure or treat missing
+evidence as a pass.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
@@ -48,14 +55,18 @@ Put this section before the model and harness line at the end:
 
 Rounds: 2
 
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| Codex: behavior | 7/10 | 9/10 |
-| Codex: maintainability | 8/10 | 10/10 |
-| Codex: failure handling | 7/10 | 9/10 |
+| Delegate | Criterion | Workflows | Evidence round | Score | Remaining gap |
+| --- | --- | --- | --- | --- | --- |
+| Codex A | Usability | Move and rotate | 1 | 7/10 | Superseded after rotation changed |
+| Codex A | Usability | Rotate | 2 | 9/10 | Move still needs a separate score |
+| Codex B | Icon recognition | Select | 1 | 10/10 | None, unchanged |
+| Codex C | Visual quality | Rotate | 2 | 9/10 | Label clips during drag |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
+Show the criterion, workflows and evidence round for each score. Carry a score
+forward only if every workflow it covers is unaffected. Flag remaining gaps
+beside the scores so a focused retest cannot imply whole-task approval.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 

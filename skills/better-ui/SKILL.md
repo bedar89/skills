@@ -99,6 +99,10 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 
 ## Before you finish
 
+For 3D controls, check overhead and oblique views with nearby objects. Verify that each handle appears on its intended work surface, stays visible and responds to dragging where it is drawn.
+
+Compare adjacent states while switching modes and changing labels or digit widths. Check that controls and readouts stay aligned, targets stay put and every visible hint describes an action available in that state.
+
 | Detection | Fix |
 | --- | --- |
 | Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
@@ -121,7 +125,7 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 
 **Severity.** `HIGH` breaks an interaction, as a keyframe toggle that cannot reverse or a hover state stuck on touch does. Two of `better-interface`'s escalation triggers land here and are `HIGH` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `MEDIUM` is a visible inconsistency in surfaces, icons or motion. `LOW` is isolated polish.
 
-**Verification.** Without a browser, read every state the component defines from the code, such as hover, pressed, selected, loading and empty, with its durations and easings. With one, walk each state and replay motion at 10% speed in the browser's Animations panel. Report every check you could not run as `Not verified`.
+**Verification.** Walk each state in the running app or browser, including hover, pressed, selected, loading and empty where applicable. In the browser's Animations panel, replay motion at 10% speed. If you cannot run the interface, inspect the states, durations and easings in code. Mark every runtime check you could not perform as `Not verified`.
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 
