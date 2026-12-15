@@ -9,6 +9,10 @@ description: Inspect STL, 3MF, OBJ, PLY and GLB meshes, generate exact interacti
 
 Installed source: Kikobuf/3d-file-toolkit commit 5b23a55d39241a003e5fc4064243c3ad6d30a8c7 (MIT), 2026-12-06. Requires Python 3.10+ and NumPy. Check the current environment before running scripts. Invoke the scripts directly by absolute path; no package installation or cloud API is needed for local previews.
 
+Before asking for dimensions, inspect the project master and mating parts. If needed, use T3 `t3_thread_search` and `t3_thread_read` to locate them in relevant project conversations on linked devices. Distinguish nominal dimensions from the printed result. Ask only for missing measurements that affect the decision.
+
+For visual fit comparisons, undo print placement and align both versions to the same mating surface. Show matching cross-sections side by side at the same scale. Label alignment clearance and engagement depth separately so the user can see what changed.
+
 For an inline interactive T3 viewer, use the local adapter:
 `python "${SKILL_DIR}/scripts/render_t3.py" INPUT OUTPUT.html`
 Then use T3 `html_preview` and `html_render` on that output path. The adapter adjusts container sizing, initial view and shader selection, preserving all mesh triangles. Do not start a web server or open a separate browser merely to show a preview here. For PNG use upstream `scripts/render.py INPUT OUTPUT.png --json`.

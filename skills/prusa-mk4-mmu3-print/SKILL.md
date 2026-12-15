@@ -15,6 +15,7 @@ Read [local setup](references/local-setup.md) for the recorded equipment, path d
 - Check the exported mesh itself: bounds and units, intended components, winding/closure, self intersections or folded faces, thin sections and small details. Watertightness alone does not establish a correct model. Inspect a detail render where a defect was reported.
 - Use exact mesh previews without automatic decimation. Use installed `3d-file-toolkit/scripts/info.py` and `render.py` with absolute paths. For native CAD use SolidCraft snapshots. Show an interactive result through T3 HTML tools when requested.
 - Keep each requested assembly together on a plate if it fits with the required clearance; create additional plates when it does not. Verify supports, contact area, orientation and adhesion aids in the sliced layers. Do not infer strength or comfort solely from the render.
+- If a layout fails validation after sharing, name the superseded download and affected profile in the existing guide and the reply. Link the verified replacement in both places when available.
 
 ## Inspect the actual output
 
@@ -28,6 +29,7 @@ It checks binary block boundaries/CRC32 and decodes embedded images with Pillow.
 
 - A `thumbnails = ...` setting is not an embedded thumbnail. CLI exports here have contained that setting with zero image blocks. For the current setup require an actual PNG for Connect and QOI for the printer. If missing, generate/export thumbnails through PrusaSlicer GUI or a verified headless embedding workflow, then inspect the final output again. Do not claim a thumbnail was fixed by changing the setting alone.
 - Read printer model, nozzle, material and usage from final output. Compare tool commands with expected MMU slots. `T0` is physical slot 1; a stale profile color is not proof of the loaded filament color.
+- For an MMU loading fault, match the last successful change in printer history to the exact job's G-code. Check the next numeric `Tn` request and any active slot mapping before identifying the affected slot. If the sequence is uncertain, report that uncertainty.
 - Binary MeatPack toolpaths are not decoded by the helper. For tool-command checks use a verified decoding/conversion workflow or inspect an equivalent ASCII export and establish that it came from the same slicing result. Report that limitation when not established. A preflight exit 0 is not a general print-ready certificate.
 - Bind review/approval to the exact final artifact with its SHA256. A changed model or slice needs renewed review when the user requested approval before queueing.
 

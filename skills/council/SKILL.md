@@ -24,8 +24,11 @@ unavailable route and preserve completed work.
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Share the relevant diff, acceptance criteria, and
 evidence paths; do not make every reviewer repeat the coordinator's entire
-investigation. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+investigation. For a proposed improvement, have one reviewer compare it with
+the current result and identify which causes it addresses and which remain.
+Summarize useful findings, disagreements and recommended next steps.
+If a simple check could change the recommendation, lead the next steps with
+the cheapest such check and explain what to do for each outcome.
 
 Do not wait idle. When a result arrives, check its findings against the code
 at once and decide what to fix while the other delegates run. Do not edit
