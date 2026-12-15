@@ -193,6 +193,7 @@ Open the HTML locally and paste comments into chat. The viewer needs no server.
 | Skill | What it does |
 | --- | --- |
 | [storage-audit](skills/storage-audit/SKILL.md) | Investigate disk usage and prepare evidence-backed cleanup choices. |
+| [inbox-triage](skills/inbox-triage/SKILL.md) | Reduce email clutter, keep open tasks visible, and tune filters across mailboxes. |
 | [watch-youtube](skills/watch-youtube/SKILL.md) | Discuss a YouTube video using its images, speech, and timestamps. |
 | [i-have-adhd](skills/i-have-adhd/SKILL.md) | Adapt replies with clear next actions, numbered steps, and fewer tangents. |
 
