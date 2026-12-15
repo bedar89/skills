@@ -124,6 +124,11 @@ Project instructions and the scope of the request still apply. For delivery,
 | [better-ui](skills/better-ui/SKILL.md) | Refine surfaces, icons, shadows, and motion. |
 | [show-me](skills/show-me/SKILL.md) | Explain a topic through diagrams, code sketches, or focused HTML artifacts. |
 
+For a consistency review, ask `$design-craft Compare all pages of this app.`
+Multi-screen work includes a [local screen overview](skills/design-craft/references/screen-overview.md)
+by default. Layout and UI reviews share it. No external design service or
+reference is required.
+
 Use these canvases when a reference needs closer study. For example, ask
 `$extract-taste Study this screenshot and try its typography on an empty state.`
 Then try `$refine-taste Keep the type scale from v1 and make the rows more compact.`

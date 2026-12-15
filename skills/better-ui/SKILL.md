@@ -99,6 +99,8 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 
 ## Before you finish
 
+For cross-page work, use the [shared screen overview](../design-craft/references/screen-overview.md). Build it if absent and refresh changed screens. Compare equivalent controls, surfaces and interaction states.
+
 For 3D controls, check overhead and oblique views with nearby objects. Verify that each handle appears on its intended work surface, stays visible and responds to dragging where it is drawn.
 
 Compare adjacent states while switching modes and changing labels or digit widths. Check that controls and readouts stay aligned, targets stay put and every visible hint describes an action available in that state.

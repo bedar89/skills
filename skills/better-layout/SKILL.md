@@ -67,6 +67,8 @@ Never park a critical action where resizing, zoom or scrolling clips it. Keep it
 
 ## Before you finish
 
+For cross-page work, use the [shared screen overview](../design-craft/references/screen-overview.md). Build it if absent and refresh changed screens. Compare page edges, navigation, grouping and reading order at each width.
+
 | Detection pattern | Fix |
 | --- | --- |
 | `grid-template-columns: … 1fr` or a flex child holding long text or a wide table, overflowing its track | `minmax(0, 1fr)` on the track, `min-width: 0` on the flex child |
