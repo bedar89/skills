@@ -1,7 +1,6 @@
 ---
 name: principle-prove-it-works
 description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
-disable-model-invocation: true
 ---
 
 # Prove It Works
@@ -14,6 +13,8 @@ Check the real thing, not a proxy:
 - Check process liveness directly, not indirectly through derived state
 - Read the actual value, not a cached or derived representation
 - When verification fails, suspect the observation method before suspecting the system
+
+For a partial test, state which constraints, degrees of freedom and loads it reproduces, what differs, and which conclusions it supports. For example, holding a clip in place by hand can hide a failure to stay latched on its own.
 
 ## Script the check when you can
 
